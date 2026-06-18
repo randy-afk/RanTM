@@ -8,7 +8,7 @@ theme:
   palette:
     scheme: slate
     primary: custom
-    accent: deep orange
+    accent: custom
   font:
     text: Inter
     code: JetBrains Mono
@@ -24,6 +24,10 @@ theme:
 
 extra_css:
   - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
 nav:
   - Home: index.md
@@ -44,5 +48,7 @@ markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
+  - pymdownx.arithmatex:
+      generic: true
   - tables
   - attr_list
