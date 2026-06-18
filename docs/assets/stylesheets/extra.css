@@ -1,36 +1,81 @@
-/* ── Primary (navbar) — dark teal-green matching GUI MANTLE/CRUST ── */
+/* ── Primary (navbar) — dark teal-green ── */
 [data-md-color-primary="custom"] {
   --md-primary-fg-color:        #1a2f28;
   --md-primary-fg-color--light: #234038;
   --md-primary-fg-color--dark:  #141f1c;
 }
 
-/* ── Accent — bright green matching GUI RAN_CLR ── */
+/* ── Accent — bright green ── */
 [data-md-color-accent="custom"] {
-  --md-accent-fg-color: #00e676;
+  --md-accent-fg-color:         #00e676;
+  --md-accent-fg-color--transparent: #00e67620;
 }
 
-/* ── Body background — dark green matching GUI BG ── */
+/* ── Override slate scheme background colours ── */
+:root,
 [data-md-color-scheme="slate"] {
-  --md-default-bg-color:        #1f3a30;
-  --md-default-bg-color--light: #234038;
-  --md-default-bg-color--dark:  #1a2f28;
-  --md-code-bg-color:           #1a2f28;
-  --md-typeset-a-color:         #00e676;
+  --md-default-bg-color:         #1f3a30;
+  --md-default-bg-color--light:  #234038;
+  --md-default-bg-color--dark:   #1a2f28;
+  --md-default-fg-color:         #d4e8df;
+  --md-default-fg-color--light:  #7aaa90;
+  --md-default-fg-color--lighter: #5a8a70;
+  --md-default-fg-color--lightest: #3a6b58;
+
+  --md-code-bg-color:            #1a2f28;
+  --md-code-fg-color:            #d4e8df;
+
+  --md-typeset-a-color:          #00e676;
+
+  --md-footer-bg-color:          #141f1c;
+  --md-footer-bg-color--dark:    #0f1a15;
+  --md-footer-fg-color:          #7aaa90;
+  --md-footer-fg-color--light:   #5a8a70;
+
+  --md-shadow-z1: 0 0 0.2rem #00000060, 0 0.2rem 0.4rem #00000040;
+  --md-shadow-z2: 0 0 0.2rem #00000060, 0 0.4rem 0.8rem #00000040;
+  --md-shadow-z3: 0 0 0.2rem #00000060, 0 0.8rem 1.6rem #00000040;
 }
 
-/* ── Content area ── */
-.md-content {
-  background-color: #1f3a30;
-}
-
+/* ── Sidebar ── */
 .md-sidebar {
   background-color: #1a2f28;
 }
 
+.md-sidebar__scrollwrap {
+  background-color: #1a2f28;
+}
+
+/* ── Nav/header ── */
+.md-header {
+  background-color: #1a2f28;
+}
+
+.md-tabs {
+  background-color: #234038;
+}
+
+/* ── Content ── */
+.md-content {
+  background-color: #1f3a30;
+}
+
+.md-main {
+  background-color: #1f3a30;
+}
+
+.md-main__inner {
+  background-color: #1f3a30;
+}
+
 /* ── Code blocks ── */
-.highlight {
+.highlight, .highlight pre {
   background-color: #1a2f28 !important;
+}
+
+.md-typeset code {
+  background-color: #1a2f28;
+  color: #00e676;
 }
 
 /* ── Admonitions ── */
@@ -38,4 +83,22 @@
 .md-typeset details {
   border-color: #3a6b58;
   background-color: #1a2f28;
+}
+
+/* ── Tables ── */
+.md-typeset table:not([class]) th {
+  background-color: #234038;
+}
+.md-typeset table:not([class]) tr:nth-child(even) {
+  background-color: #1a2f28;
+}
+
+/* ── Search ── */
+.md-search__form {
+  background-color: #234038;
+}
+
+.md-search__input {
+  background-color: #234038;
+  color: #d4e8df;
 }
