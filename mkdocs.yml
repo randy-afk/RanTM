@@ -1,0 +1,48 @@
+site_name: RanTM
+site_url: https://randy-afk.github.io/RanTM/
+repo_url: https://github.com/randy-afk/RanTM
+repo_name: randy-afk/RanTM
+
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: custom
+    accent: deep orange
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+  logo: assets/logo_docs.png
+  favicon: assets/logo_docs.png
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - Home: index.md
+  - Getting Started: quickstart.md
+  - User Guide:
+    - overview.md
+    - matrix_computation.md
+    - twiss_dispersion.md
+    - plots_export.md
+  - Physics Reference: physics.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - tables
+  - attr_list
