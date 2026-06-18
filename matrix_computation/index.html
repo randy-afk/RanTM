@@ -67,7 +67,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="deep-orange">
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -785,10 +785,10 @@
 <h2 id="point-to-point-transfer-matrix">Point-to-Point Transfer Matrix</h2>
 <p>To compute M(A→B) between any two elements, RanTM chains the individual element matrices read directly from the file:</p>
 <p><strong>Forward (A upstream of B):</strong></p>
-<p>$$M(A \to B) = M_B \cdot M_{B-1} \cdots M_{A+1} \cdot M_A$$</p>
+<div class="arithmatex">\[M(A \to B) = M_B \cdot M_{B-1} \cdots M_{A+1} \cdot M_A\]</div>
 <p><strong>Reverse (A downstream of B):</strong></p>
-<p>$$M(A \to B) = M_B \cdot M_{B+1} \cdots M_{A-1} \cdot M_A$$</p>
-<p>where each $M_i$ is the individual element matrix for element $i$.</p>
+<div class="arithmatex">\[M(A \to B) = M_B \cdot M_{B+1} \cdots M_{A-1} \cdot M_A\]</div>
+<p>where each <span class="arithmatex">\(M_i\)</span> is the individual element matrix for element <span class="arithmatex">\(i\)</span>.</p>
 <p>This approach works for any FROM→TO pair regardless of position in the lattice, and does not rely on the concatenated matrices stored in the file.</p>
 <div class="admonition note">
 <p class="admonition-title">Symplecticity check</p>
@@ -797,7 +797,7 @@
 <hr />
 <h2 id="c-vector-propagation">C Vector Propagation</h2>
 <p>The C vector (centroid offset) propagates as:</p>
-<p>$$C(A \to B) = C_B + R_B \cdot C_{B-1} + \cdots$$</p>
+<div class="arithmatex">\[C(A \to B) = C_B + R_B \cdot C_{B-1} + \cdots\]</div>
 <p>accumulated through the same element chain.</p>
 <hr />
 <h2 id="element-view">Element View</h2>
@@ -872,6 +872,10 @@
     
     
       <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

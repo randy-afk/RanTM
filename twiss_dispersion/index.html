@@ -67,7 +67,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="deep-orange">
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -779,16 +779,16 @@
 <hr />
 <h2 id="twiss-propagation">Twiss Propagation</h2>
 <p>Twiss parameters are propagated using the Courant-Snyder matrix method. For each plane, the 2×2 submatrix of R is used:</p>
-<p>$$\begin{pmatrix} \beta \ \alpha \ \gamma \end{pmatrix}<em 11="11">2 = \begin{pmatrix} m</em>_1$$}^2 &amp; -2m_{11}m_{12} &amp; m_{12}^2 \ -m_{11}m_{21} &amp; m_{11}m_{22} + m_{12}m_{21} &amp; -m_{12}m_{22} \ m_{21}^2 &amp; -2m_{21}m_{22} &amp; m_{22}^2 \end{pmatrix} \begin{pmatrix} \beta \ \alpha \ \gamma \end{pmatrix</p>
-<p>where for the horizontal plane $m_{ij} = R_{ij}$ (i,j = 1,2) and for the vertical plane $m_{ij} = R_{i+2,j+2}$ (i,j = 1,2).</p>
+<div class="arithmatex">\[\begin{pmatrix} \beta \\ \alpha \\ \gamma \end{pmatrix}_2 = \begin{pmatrix} m_{11}^2 &amp; -2m_{11}m_{12} &amp; m_{12}^2 \\ -m_{11}m_{21} &amp; m_{11}m_{22} + m_{12}m_{21} &amp; -m_{12}m_{22} \\ m_{21}^2 &amp; -2m_{21}m_{22} &amp; m_{22}^2 \end{pmatrix} \begin{pmatrix} \beta \\ \alpha \\ \gamma \end{pmatrix}_1\]</div>
+<p>where for the horizontal plane <span class="arithmatex">\(m_{ij} = R_{ij}\)</span> (i,j = 1,2) and for the vertical plane <span class="arithmatex">\(m_{ij} = R_{i+2,j+2}\)</span> (i,j = 1,2).</p>
 <p>γ is computed from the input β and α as:</p>
-<p>$$\gamma = \frac{1 + \alpha^2}{\beta}$$</p>
+<div class="arithmatex">\[\gamma = \frac{1 + \alpha^2}{\beta}\]</div>
 <p>A negative output γ is highlighted in red — this indicates an unphysical result, usually from an incorrect initial β.</p>
 <hr />
 <h2 id="dispersion-propagation">Dispersion Propagation</h2>
 <p>Dispersion is propagated using a 4×4 block matrix:</p>
-<p>$$\begin{pmatrix} \eta_x \ \eta'<em 11="11">x \ \eta_y \ \eta'_y \end{pmatrix}_2 = \begin{pmatrix} R</em> \eta_x \ \eta'} &amp; R_{12} &amp; 0 &amp; 0 \ R_{21} &amp; R_{22} &amp; 0 &amp; 0 \ 0 &amp; 0 &amp; R_{33} &amp; R_{34} \ 0 &amp; 0 &amp; R_{43} &amp; R_{44} \end{pmatrix} \begin{pmatrix<em 16="16">x \ \eta_y \ \eta'_y \end{pmatrix}_1 + \begin{pmatrix} R</em>$$} \ R_{26} \ R_{36} \ R_{46} \end{pmatrix</p>
-<p>The off-diagonal blocks are zero under the assumption of no cross-plane coupling (no solenoids or skew quadrupoles). The $R_{i6}$ column provides the chromatic kick from the lattice elements.</p>
+<div class="arithmatex">\[\begin{pmatrix} \eta_x \\ \eta'_x \\ \eta_y \\ \eta'_y \end{pmatrix}_2 = \begin{pmatrix} R_{11} &amp; R_{12} &amp; 0 &amp; 0 \\ R_{21} &amp; R_{22} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; R_{33} &amp; R_{34} \\ 0 &amp; 0 &amp; R_{43} &amp; R_{44} \end{pmatrix} \begin{pmatrix} \eta_x \\ \eta'_x \\ \eta_y \\ \eta'_y \end{pmatrix}_1 + \begin{pmatrix} R_{16} \\ R_{26} \\ R_{36} \\ R_{46} \end{pmatrix}\]</div>
+<p>The off-diagonal blocks are zero under the assumption of no cross-plane coupling (no solenoids or skew quadrupoles). The <span class="arithmatex">\(R_{i6}\)</span> column provides the chromatic kick from the lattice elements.</p>
 <hr />
 <h2 id="auto-update-behaviour">Auto-Update Behaviour</h2>
 <ul>
@@ -861,6 +861,10 @@
     
     
       <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

@@ -1,6 +1,41 @@
+/* ── Primary (navbar) — dark teal-green matching GUI MANTLE/CRUST ── */
 [data-md-color-primary="custom"] {
-  --md-primary-fg-color:        #234038;
-  --md-primary-fg-color--light: #2e5247;
-  --md-primary-fg-color--dark:  #1a2e28;
+  --md-primary-fg-color:        #1a2f28;
+  --md-primary-fg-color--light: #234038;
+  --md-primary-fg-color--dark:  #141f1c;
+}
+
+/* ── Accent — bright green matching GUI RAN_CLR ── */
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: #00e676;
+}
+
+/* ── Body background — dark green matching GUI BG ── */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color:        #1f3a30;
+  --md-default-bg-color--light: #234038;
+  --md-default-bg-color--dark:  #1a2f28;
+  --md-code-bg-color:           #1a2f28;
   --md-typeset-a-color:         #00e676;
+}
+
+/* ── Content area ── */
+.md-content {
+  background-color: #1f3a30;
+}
+
+.md-sidebar {
+  background-color: #1a2f28;
+}
+
+/* ── Code blocks ── */
+.highlight {
+  background-color: #1a2f28 !important;
+}
+
+/* ── Admonitions ── */
+.md-typeset .admonition,
+.md-typeset details {
+  border-color: #3a6b58;
+  background-color: #1a2f28;
 }

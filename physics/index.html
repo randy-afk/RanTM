@@ -65,7 +65,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="deep-orange">
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -791,7 +791,7 @@
 <h1 id="physics-reference">Physics Reference</h1>
 <h2 id="coordinate-system">Coordinate System</h2>
 <p>RanTM uses the standard 6D phase space coordinate vector:</p>
-<p>$$\mathbf{x} = (x,\ x',\ y,\ y',\ t,\ \delta)$$</p>
+<div class="arithmatex">\[\mathbf{x} = (x,\ x',\ y,\ y',\ t,\ \delta)\]</div>
 <table>
 <thead>
 <tr>
@@ -836,27 +836,27 @@
 <hr />
 <h2 id="transfer-matrix">Transfer Matrix</h2>
 <p>The linear transfer map between two points A and B is:</p>
-<p>$$\mathbf{x}_B = R \cdot \mathbf{x}_A + C$$</p>
+<div class="arithmatex">\[\mathbf{x}_B = R \cdot \mathbf{x}_A + C\]</div>
 <p>where R is the 6×6 first-order transfer matrix and C is the 6-element centroid vector (closed orbit or chromatic centroid).</p>
 <p>For a symplectic system, det(R) = 1 exactly. RanTM displays det(R) for every computed matrix as a symplecticity check.</p>
 <hr />
 <h2 id="point-to-point-matrix">Point-to-Point Matrix</h2>
-<p>For a sequence of elements with individual matrices $M_1, M_2, \ldots, M_n$, the cumulative transfer matrix is:</p>
-<p>$$M(1 \to n) = M_n \cdot M_{n-1} \cdots M_2 \cdot M_1$$</p>
+<p>For a sequence of elements with individual matrices <span class="arithmatex">\(M_1, M_2, \ldots, M_n\)</span>, the cumulative transfer matrix is:</p>
+<div class="arithmatex">\[M(1 \to n) = M_n \cdot M_{n-1} \cdots M_2 \cdot M_1\]</div>
 <p>RanTM computes this by sequential multiplication of the individual element matrices read from the <code>.mpr</code> file.</p>
 <hr />
 <h2 id="courant-snyder-parameters">Courant-Snyder Parameters</h2>
 <p>The Twiss (Courant-Snyder) parameters satisfy:</p>
-<p>$$\beta \gamma - \alpha^2 = 1$$</p>
+<div class="arithmatex">\[\beta \gamma - \alpha^2 = 1\]</div>
 <p>They are propagated using the matrix method:</p>
-<p>$$\begin{pmatrix} \beta \ \alpha \ \gamma \end{pmatrix}_2 = \mathbf{T} \begin{pmatrix} \beta \ \alpha \ \gamma \end{pmatrix}_1$$</p>
-<p>where the transport matrix $\mathbf{T}$ is constructed from the 2×2 phase space submatrix $M$ of the transfer matrix:</p>
-<p>$$\mathbf{T} = \begin{pmatrix} m_{11}^2 &amp; -2m_{11}m_{12} &amp; m_{12}^2 \ -m_{11}m_{21} &amp; m_{11}m_{22} + m_{12}m_{21} &amp; -m_{12}m_{22} \ m_{21}^2 &amp; -2m_{21}m_{22} &amp; m_{22}^2 \end{pmatrix}$$</p>
+<div class="arithmatex">\[\begin{pmatrix} \beta \\ \alpha \\ \gamma \end{pmatrix}_2 = \mathbf{T} \begin{pmatrix} \beta \\ \alpha \\ \gamma \end{pmatrix}_1\]</div>
+<p>where the transport matrix <span class="arithmatex">\(\mathbf{T}\)</span> is constructed from the 2×2 phase space submatrix <span class="arithmatex">\(M\)</span> of the transfer matrix:</p>
+<div class="arithmatex">\[\mathbf{T} = \begin{pmatrix} m_{11}^2 &amp; -2m_{11}m_{12} &amp; m_{12}^2 \\ -m_{11}m_{21} &amp; m_{11}m_{22} + m_{12}m_{21} &amp; -m_{12}m_{22} \\ m_{21}^2 &amp; -2m_{21}m_{22} &amp; m_{22}^2 \end{pmatrix}\]</div>
 <hr />
 <h2 id="dispersion">Dispersion</h2>
-<p>The dispersion vector $(\eta_x, \eta'_x, \eta_y, \eta'_y)$ propagates as:</p>
-<p>$$\boldsymbol{\eta}_2 = \mathbf{D} \cdot \boldsymbol{\eta}_1 + \mathbf{k}$$</p>
-<p>where $\mathbf{D}$ is the 4×4 block matrix formed from the diagonal 2×2 submatrices of R, and $\mathbf{k} = (R_{16}, R_{26}, R_{36}, R_{46})^T$ is the chromatic kick vector.</p>
+<p>The dispersion vector <span class="arithmatex">\((\eta_x, \eta'_x, \eta_y, \eta'_y)\)</span> propagates as:</p>
+<div class="arithmatex">\[\boldsymbol{\eta}_2 = \mathbf{D} \cdot \boldsymbol{\eta}_1 + \mathbf{k}\]</div>
+<p>where <span class="arithmatex">\(\mathbf{D}\)</span> is the 4×4 block matrix formed from the diagonal 2×2 submatrices of R, and <span class="arithmatex">\(\mathbf{k} = (R_{16}, R_{26}, R_{36}, R_{46})^T\)</span> is the chromatic kick vector.</p>
 <hr />
 <h2 id="the-c-vector">The C Vector</h2>
 <p>The C vector represents the centroid displacement accumulated through the lattice due to dipole kicks, misalignments, and other closed-orbit perturbations. It is propagated alongside R and is beam-parameter independent — it depends only on the lattice.</p>
@@ -919,6 +919,10 @@
     
     
       <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>
